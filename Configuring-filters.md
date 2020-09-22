@@ -12,6 +12,8 @@ Light filter is checked if nothing is detected by severe and normal filters. It'
 
 If one of the filters detects a match, only its punishments will be acted upon. For ex. if normal filter detects a match - only normal punishments will execute.
 
+ALL detections will cause the action to be cancelled, even if you don't set up any punishments!
+
 <h2>How to add words to the filters</h2>
 Open config.yml file in Censura directory. You should see "filter" section that contains light, normal and severe filters. Find the section you want to add the word to and simply type the word under "match" section. You will also need to add "exceptions" section for every word.
 
