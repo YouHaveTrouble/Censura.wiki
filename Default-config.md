@@ -5,17 +5,36 @@ op-bypass: true
 # Should players be denied to join if their name contains bad words?
 kick-on-bad-name: true
 
+# Which events should be checked for bad words?
+checks:
+  chat: true
+  sign: true
+  book: true
+  command: true
+  anvil-name: true
+  nametag-use: true
+
 # Should detections that contain filtered words be logged in console
 log-detections: true
 
+# Should detections that contain filtered words be sent to players
+notify-detections: true
+
 # Commands of which arguments should be checked.
 # It's recommended to list all private message commands and their aliases
-# and every command that allows changing item name and etc.
+# and every command that allows changing item name etc.
 filtered-commands:
   - msg
   - w
   - say
   - me
+
+# filter messages based on characters they contain. If a message contains characters not
+# present in regex, it will be canceled.
+prefilter:
+  enabled: false
+  regex: "[\\p{L}0-9\\s;.\\/<>()!@#$%^&*|:~+=\\-_,?\"'\\[\\]]+"
+  failed: "Censura - Your input contained disallowed characters."
 
 # These characters are replaced by the character on the right before processing.
 replacements:
@@ -28,6 +47,19 @@ replacements:
   '9': g
   '$': s
   '@': a
+
+# Check if the current chat message is similar to the messages sent before
+similarity:
+  # Should the feature be enabled?
+  enabled: false
+  # How many previous messages to check
+  messages-to-check: 3
+  # Minimum number of similar previous messages required to block
+  max-similar-messages: 1
+  # Percentage of how similar messages should be to be flagged as similar to previous ones
+  threshold: 80
+  actions:
+    - "message: Censura - Stop sending spammy messages, %player%!"
 
 ##### FILTERS
 # Filters are processed in order from top to bottom
@@ -87,4 +119,12 @@ messages:
   no-permission: "Censura - &cYou don't have permission to do this."
   no-such-command: "Censura - &cThere is no such command."
   config-reloaded: "Censura - &aConfiguration reloaded."
-  kick-bad-name: "Censura\n&cYour name contains bad words!"```
+  kick-bad-name: "Censura\n&cYour name contains bad words!"
+  # Placeholders: %player%, %message%, %snippet%, %check%
+  detection: "&c%player% &7wrote &4\"%message%\" &7containing: &4\"%snippet%\" &7in: &c%check%"
+  notification-enabled: "Censura - &aNotification enabled."
+  notification-disabled: "Censura - &cNotification disabled."
+  notification-status: "Censura - &7Your notifications are currently %status%&7."
+  notification-status-enabled: "&aenabled"
+  notification-status-disabled: "&cdisabled"
+```
